@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes">
+  <title>Charlotte's Secret | Luxury Beauty</title>
+  <!-- Bootstrap 5 + Icons + Chart.js -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <!-- Clean, readable system font stack -->
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Helvetica Neue", Arial, sans-serif;
+      font-weight: 400;
+      background: #FDF8F5;
+      color: #2C1810;
+      padding-bottom: 1rem;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+    :root {
+      --champagne: #F3E5D8;
+      --rose-gold: #D4A5A5;
+      --deep-rose: #B86B6B;
+      --gold: #C9A96E;
+      --ivory: #FFF9F5;
+      --charcoal: #3D2B1F;
+      --glow-shadow: 0 8px 24px rgba(0,0,0,0.05), 0 2px 8px rgba(0,0,0,0.02);
+    }
+    body, button, input, select, textarea {
+      font-size: 16px;
+      letter-spacing: 0.01em;
+      font-weight: 400;
+    }
+    .navbar {
+      background: white !important;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.05);
+      padding: 0.7rem 1rem;
+    }
+    .navbar-brand {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: 0.5px;
+      background: linear-gradient(135deg, #B86B6B, #C9A96E);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      position: relative;
+      text-transform: uppercase;
+    }
+    .navbar-brand i {
+      font-size: 18px;
+      color: #C9A96E;
+      margin-right: 6px;
+    }
+    .nav-link {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-weight: 600;
+      color: #3D2B1F !important;
+      transition: 0.2s;
+      font-size: 15px;
+      padding: 0.5rem 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .nav-link:hover, .nav-link.active {
+      color: #B86B6B !important;
+      background-color: #FDF0EA;
+      border-radius: 40px;
+    }
+    .btn-primary-gold {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-weight: 700;
+      background: linear-gradient(135deg, #B86B6B, #C9A96E);
+      border: none;
+      color: white;
+      padding: 0.6rem 1.2rem;
+      border-radius: 60px;
+      transition: all 0.25s;
+      box-shadow: 0 4px 12px rgba(185, 107, 107, 0.2);
+      font-size: 16px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .btn-primary-gold:hover {
+      transform: translateY(-2px);
+      background: linear-gradient(135deg, #A55A5A, #B89A5A);
+    }
+    .btn-outline-luxury {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-weight: 600;
+      border: 1.5px solid #D4A5A5;
+      background: white;
+      color: #B86B6B;
+      border-radius: 60px;
+      padding: 0.3rem 1rem;
+      font-size: 15px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+    .card-luxury {
+      border: none;
+      border-radius: 28px;
+      background: white;
+      box-shadow: var(--glow-shadow);
+      transition: all 0.25s ease;
+      overflow: hidden;
+    }
+    .product-card-luxury:hover {
+      transform: translateY(-5px);
+    }
+    .dashboard-card-luxury {
+      background: linear-gradient(135deg, #FFF9F5, #FFF5EE);
+      border-radius: 28px;
+      padding: 1rem 0.5rem;
+      border-bottom: 3px solid #C9A96E;
+      box-shadow: var(--glow-shadow);
+      text-align: center;
+    }
+    .product-img-luxury {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+    .img-box {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+      background: #F9F2EC;
+    }
+    @media (min-width: 768px) {
+      .img-box {
+        height: 260px;
+        aspect-ratio: auto;
+      }
+    }
+    @media (max-width: 767px) {
+      .img-box {
+        height: 180px;
+      }
+    }
+    .badge-category-luxury {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-weight: 600;
+      background-color: #F3E5D8;
+      color: #B86B6B;
+      border-radius: 40px;
+      padding: 0.2rem 0.9rem;
+      font-size: 14px;
+      display: inline-block;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .price-gold {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-weight: 700;
+      color: #C9A96E;
+      font-size: 16px;
+    }
+    .profile-icon-luxury {
+      background: linear-gradient(135deg, #D4A5A5, #C9A96E);
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      color: white;
+      margin: 0 auto;
+    }
+    footer {
+      text-align: center;
+      margin-top: 2.5rem;
+      padding: 1.2rem;
+      color: #A99A8F;
+      font-size: 15px;
+      border-top: 1px solid #F0E1D6;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .auth-container-luxury {
+      max-width: 480px;
+      margin: 2rem auto;
+      background: white;
+      border-radius: 48px;
+      box-shadow: 0 30px 50px -20px rgba(0,0,0,0.2);
+      padding: 2rem 1.8rem;
+      border: 1px solid #F0E1D6;
+    }
+    .chart-container {
+      background: white;
+      border-radius: 24px;
+      padding: 1rem;
+      box-shadow: var(--glow-shadow);
+      height: 100%;
+    }
+    .cart-badge {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-weight: 700;
+      background: linear-gradient(135deg, #B86B6B, #C9A96E);
+      color: white;
+      border-radius: 40px;
+      padding: 0.2rem 0.6rem;
+      font-size: 14px;
+      margin-left: 6px;
+    }
+    .toast-luxury {
+      position: fixed;
+      bottom: 24px;
+      right: 20px;
+      left: auto;
+      z-index: 9999;
+      max-width: 300px;
+    }
+    .gold-text {
+      color: #C9A96E;
+    }
+
+    h1, h2, h3, h4, h5, h6,
+    .section-title,
+    .welcome-greeting h4,
+    .auth-container-luxury h2,
+    .navbar-brand,
+    .modal-title,
+    .card-luxury h5,
+    .card-luxury h6,
+    .bestseller-card .fw-semibold,
+    .dashboard-card-luxury h3 {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .welcome-greeting h4 .greeting-name {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-weight: 700;
+      font-size: 18px;
+      color: #B86B6B;
+      background: linear-gradient(135deg, #B86B6B, #C9A96E);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      padding-left: 4px;
+      text-shadow: 0 1px 12px rgba(184, 107, 107, 0.08);
+      display: inline-block;
+      line-height: 1.2;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .auth-container-luxury h2 {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-weight: 700;
+      letter-spacing: 2px;
+      background: linear-gradient(135deg, #B86B6B, #C9A96E);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: inline-block;
+      text-transform: uppercase;
+    }
+    .auth-container-luxury .fa-star-of-life {
+      color: #C9A96E;
+    }
+    .section-title {
+      position: relative;
+      display: inline-block;
+      margin-bottom: 1.2rem;
+      font-size: 18px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .section-title:after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 0;
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(90deg, #B86B6B, #C9A96E);
+      border-radius: 4px;
+    }
+    .welcome-greeting {
+      background: linear-gradient(120deg, #FFFFFF, #FEF7F2);
+      border-radius: 32px;
+      padding: 1rem 1rem;
+      margin-bottom: 1.8rem;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.02);
+      text-align: center;
+    }
+    @media (min-width: 576px) {
+      .welcome-greeting {
+        text-align: left;
+      }
+    }
+    .mini-stat-icon {
+      font-size: 16px;
+    }
+    .payment-modal .modal-content {
+      border-radius: 36px;
+    }
+    .payment-method-card {
+      border: 2px solid #F0E1D6;
+      border-radius: 20px;
+      padding: 0.7rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-weight: 600;
+    }
+    .payment-method-card.active {
+      border-color: #C9A96E;
+      background: #FFF9F5;
+      transform: scale(0.98);
+    }
+    .table td, .table th {
+      padding: 0.6rem 0.4rem;
+      vertical-align: middle;
+      font-size: 15px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-weight: 600;
+    }
+    .cart-img {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      object-fit: cover;
+    }
+    .qty-update {
+      width: 60px !important;
+      text-align: center;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-weight: 600;
+      font-size: 15px;
+    }
+
+    @media (max-width: 576px) {
+      body { font-size: 15px; }
+      body, button, input, select, textarea { font-size: 15px; }
+      .navbar-brand { font-size: 16px; }
+      .nav-link { font-size: 14px; }
+      .btn-primary-gold { font-size: 15px; padding: 0.4rem 0.8rem; }
+      .btn-outline-luxury { font-size: 14px; }
+      .badge-category-luxury { font-size: 13px; }
+      .price-gold { font-size: 15px; }
+      footer { font-size: 14px; }
+      .cart-badge { font-size: 13px; }
+      .section-title { font-size: 16px; }
+      .welcome-greeting h4 { font-size: 16px; }
+      .welcome-greeting h4 .greeting-name { font-size: 16px; }
+      .welcome-greeting .text-muted { font-size: 14px; }
+      .dashboard-card-luxury h3 { font-size: 15px; }
+      .dashboard-card-luxury p { font-size: 13px; }
+      .card-luxury h6 { font-size: 14px; }
+      .bestseller-card .fw-semibold { font-size: 13px; }
+      .bestseller-rank { font-size: 14px; }
+      .table td, .table th { font-size: 14px; }
+      .qty-update { font-size: 14px; }
+      .form-label { font-size: 14px; }
+      .form-control { font-size: 14px; }
+      .auth-container-luxury p { font-size: 14px; }
+      .auth-container-luxury label { font-size: 14px; }
+      .chart-container h6 { font-size: 14px; }
+      .cart-img { width: 40px; height: 40px; }
+      .qty-update { width: 50px !important; }
+      .container { padding-left: 10px; padding-right: 10px; }
+      .welcome-greeting { text-align: center; padding: 0.8rem 0.6rem; }
+      .welcome-greeting h4 { justify-content: center; text-align: center; width: 100%; display: flex; flex-wrap: wrap; gap: 0 4px; }
+      .modal-title { font-size: 16px; }
+    }
+
+    @media (max-width: 400px) {
+      body { font-size: 14px; }
+      body, button, input, select, textarea { font-size: 14px; }
+      .navbar-brand { font-size: 14px; }
+      .welcome-greeting h4 { font-size: 14px; }
+      .welcome-greeting h4 .greeting-name { font-size: 14px; }
+      .nav-link { font-size: 13px; padding: 0.3rem 0.5rem; }
+      .btn-primary-gold { font-size: 14px; }
+    }
+
+    @media (min-width: 992px) {
+      body { font-size: 17px; }
+      body, button, input, select, textarea { font-size: 17px; }
+      .navbar-brand { font-size: 20px; }
+      .nav-link { font-size: 16px; }
+      .btn-primary-gold { font-size: 17px; padding: 0.6rem 1.5rem; }
+      .btn-outline-luxury { font-size: 16px; }
+      .badge-category-luxury { font-size: 15px; }
+      .price-gold { font-size: 17px; }
+      footer { font-size: 16px; }
+      .cart-badge { font-size: 15px; }
+      .section-title { font-size: 20px; }
+      .welcome-greeting h4 { font-size: 20px; }
+      .welcome-greeting h4 .greeting-name { font-size: 20px; }
+      .welcome-greeting .text-muted { font-size: 16px; }
+      .dashboard-card-luxury h3 { font-size: 18px; }
+      .dashboard-card-luxury p { font-size: 15px; }
+      .card-luxury h6 { font-size: 16px; }
+      .bestseller-card .fw-semibold { font-size: 15px; }
+      .bestseller-rank { font-size: 16px; }
+      .table td, .table th { font-size: 16px; }
+      .qty-update { font-size: 16px; }
+      .form-label { font-size: 16px; }
+      .form-control { font-size: 16px; }
+      .auth-container-luxury p { font-size: 16px; }
+      .auth-container-luxury label { font-size: 16px; }
+      .chart-container h6 { font-size: 16px; }
+      .profile-icon-luxury { font-size: 18px; }
+      .auth-container-luxury h2 { font-size: 18px; }
+      .modal-title { font-size: 18px; }
+      .welcome-greeting h4 { font-size: 20px; }
+    }
+
+    .bestseller-card {
+      background: #FDF8F5;
+      border-radius: 20px;
+      padding: 0.6rem 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      transition: 0.2s;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-weight: 400;
+    }
+    .bestseller-card:hover {
+      background: #FFF0E8;
+    }
+    .bestseller-thumb {
+      width: 50px;
+      height: 50px;
+      border-radius: 16px;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: #F0E1D6;
+    }
+    .bestseller-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .bestseller-rank {
+      font-weight: 700;
+      color: #C9A96E;
+      font-size: 16px;
+      width: 24px;
+      text-align: center;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    @media (min-width: 992px) {
+      .bestseller-rank { font-size: 18px; }
+    }
+    .bestseller-wrapper {
+      max-width: 900px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .card-luxury h6 {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+    .card-luxury .text-muted.small {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-weight: 400;
+    }
+    .dashboard-card-luxury h3 {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-weight: 700;
+    }
+    .dashboard-card-luxury p {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-weight: 600;
+    }
+    .bestseller-card .fw-semibold {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 14px;
+      letter-spacing: 0.5px;
+    }
+    @media (min-width: 992px) {
+      .bestseller-card .fw-semibold { font-size: 16px; }
+    }
+    .badge-category-luxury {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-weight: 600;
+    }
+    .profile-icon-luxury + h5 {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .profile-icon-luxury + h5 + p {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-weight: 400;
+    }
+    .form-label {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-weight: 600;
+      text-transform: uppercase;
+      font-size: 15px;
+      letter-spacing: 0.5px;
+    }
+    @media (min-width: 992px) {
+      .form-label { font-size: 16px; }
+    }
+    .form-control {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-weight: 400;
+      font-size: 15px;
+    }
+    @media (min-width: 992px) {
+      .form-control { font-size: 16px; }
+    }
+    .nav-tabs .nav-link {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .auth-container-luxury p {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-weight: 400;
+    }
+    .auth-container-luxury label {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-weight: 600;
+      text-transform: uppercase;
+      font-size: 15px;
+      letter-spacing: 0.5px;
+    }
+    @media (min-width: 992px) {
+      .auth-container-luxury label { font-size: 16px; }
+    }
+    .welcome-greeting .text-muted {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-weight: 400;
+    }
+    .chart-container h6 {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .payment-method-card p {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-weight: 600;
+    }
+    .toast-body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-weight: 600;
+    }
+    .btn, .nav-link, .navbar-brand {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .navbar-brand {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+      font-weight: 700;
+    }
+    .navbar-brand i.fa-star-of-life {
+      background: transparent;
+      -webkit-text-fill-color: #C9A96E;
+    }
+    p, span, div, li, a, .text-muted, .small, .badge, .modal-content, .table, .card {
+      font-weight: 400;
+    }
+    .text-muted {
+      font-weight: 400 !important;
+    }
+    .small {
+      font-weight: 400 !important;
+    }
+    .fw-bold, .fw-semibold {
+      font-weight: 700 !important;
+    }
+    .chart-container canvas {
+      font-weight: 600;
+    }
+    .welcome-greeting h4 {
+      font-size: 18px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+    @media (min-width: 992px) {
+      .welcome-greeting h4 { font-size: 20px; }
+      .welcome-greeting h4 .greeting-name { font-size: 20px; }
+    }
+    @media (max-width: 576px) {
+      .welcome-greeting h4 {
+        font-size: 16px;
+        justify-content: center;
+        text-align: center;
+        width: 100%;
+      }
+    }
+    .product-card-luxury .p-3 {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .product-card-luxury .p-3 .d-flex {
+      width: 100%;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .product-card-luxury .p-3 .d-flex .price-gold {
+      font-size: 16px;
+    }
+    @media (min-width: 992px) {
+      .product-card-luxury .p-3 .d-flex .price-gold { font-size: 17px; }
+    }
+    .product-card-luxury .p-3 .d-flex .btn {
+      font-size: 15px;
+      padding: 0.25rem 0.8rem;
+    }
+    @media (min-width: 992px) {
+      .product-card-luxury .p-3 .d-flex .btn { font-size: 16px; }
+    }
+    .product-card-luxury .p-3 h6 {
+      font-size: 15px;
+      text-align: center;
+      width: 100%;
+    }
+    @media (min-width: 992px) {
+      .product-card-luxury .p-3 h6 { font-size: 17px; }
+    }
+    .product-card-luxury .p-3 .text-muted {
+      text-align: center;
+    }
+    .product-card-luxury .p-3 .badge-category-luxury {
+      margin-bottom: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+
+<div id="appRoot">
+  <nav id="mainNavbar" class="navbar navbar-expand-lg navbar-light sticky-top" style="display: none;">
+    <div class="container-fluid px-3">
+      <a class="navbar-brand" href="#"><i class="fas fa-star-of-life me-2" style="color:#C9A96E; font-size:18px;"></i>Charlotte's Secret</a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-center gap-1">
+          <li class="nav-item"><a class="nav-link" href="#" data-page="dashboard"><i class="fas fa-chart-line me-1"></i> Dashboard</a></li>
+          <li class="nav-item"><a class="nav-link" href="#" data-page="products"><i class="fas fa-lipstick me-1"></i> Collection</a></li>
+          <li class="nav-item"><a class="nav-link" href="#" data-page="cart"><i class="fas fa-shopping-bag me-1"></i> Bag <span id="cartCountBadge" class="cart-badge">0</span></a></li>
+          <li class="nav-item"><a class="nav-link" href="#" data-page="profile"><i class="fas fa-user me-1"></i> Profile</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main id="pageContent" class="container my-4"></main>
+  <footer id="globalFooter" style="display: none;"><p>© 2026 Charlotte's Secret — radiance, redefined.</p></footer>
+</div>
+
+<!-- Payment Modal -->
+<div class="modal fade" id="paymentModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content payment-modal">
+      <div class="modal-header border-0" style="background: linear-gradient(135deg, #FFF9F5, #FFF5EE);">
+        <h5 class="modal-title" style="font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-weight:700; text-transform:uppercase; letter-spacing:1px; font-size:17px;"><i class="fas fa-gem gold-text me-2"></i>Secure Checkout</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body p-4">
+        <div id="paymentOrderSummary" class="mb-4 p-3 rounded-4" style="background:#FDF0EA; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-weight:400; font-size:16px;"></div>
+        <h6 class="mb-3 fw-bold" style="font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-weight:700; text-transform:uppercase; letter-spacing:0.5px; font-size:16px;">Select Payment Method</h6>
+        <div class="row g-3 mb-4">
+          <div class="col-6 col-md-3"><div class="payment-method-card text-center py-2" data-method="card"><i class="fab fa-cc-visa fa-2x gold-text"></i><p class="mb-0 small mt-1 fw-bold" style="font-size:15px;">Card</p></div></div>
+          <div class="col-6 col-md-3"><div class="payment-method-card text-center py-2" data-method="paypal"><i class="fab fa-paypal fa-2x gold-text"></i><p class="mb-0 small mt-1 fw-bold" style="font-size:15px;">PayPal</p></div></div>
+          <div class="col-6 col-md-3"><div class="payment-method-card text-center py-2" data-method="touchngo"><i class="fas fa-qrcode fa-2x gold-text"></i><p class="mb-0 small mt-1 fw-bold" style="font-size:15px;">TNG</p></div></div>
+          <div class="col-6 col-md-3"><div class="payment-method-card text-center py-2" data-method="bank"><i class="fas fa-university fa-2x gold-text"></i><p class="mb-0 small mt-1 fw-bold" style="font-size:15px;">Bank</p></div></div>
+        </div>
+        <div id="cardDetails" style="display:none;"><div class="mb-2"><label class="form-label fw-bold" style="font-size:15px;">Card Number</label><input type="text" class="form-control" id="cardNumber" placeholder="1234 5678 9012 3456" style="font-size:15px;"></div><div class="row"><div class="col-6"><label class="form-label" style="font-size:15px;">Expiry</label><input type="text" class="form-control" id="cardExpiry" placeholder="MM/YY" style="font-size:15px;"></div><div class="col-6"><label class="form-label" style="font-size:15px;">CVV</label><input type="password" class="form-control" id="cardCvv" placeholder="123" style="font-size:15px;"></div></div></div>
+        <div id="paypalDetails" style="display:none;" class="text-center p-3"><i class="fab fa-paypal fa-3x gold-text mb-2"></i><p style="font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-weight:400; font-size:16px;">Redirect to PayPal secure gateway</p></div>
+        <div id="qrDetails" style="display:none;" class="text-center p-3"><i class="fas fa-qrcode fa-3x gold-text mb-2"></i><p style="font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-weight:400; font-size:16px;">Scan with Touch 'n Go</p><div class="bg-light p-3 rounded mx-auto" style="width:100px;"><i class="fas fa-qrcode fa-4x"></i></div></div>
+        <div id="bankDetails" style="display:none;" class="p-3 rounded-4" style="background:#FDF0EA; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-weight:400; font-size:16px;"><p class="mb-1 fw-bold">Maybank: 5142 7810 1234</p><p class="mb-0">Charlotte's Secret Beauty</p></div>
+        <div class="mt-4"><button class="btn btn-primary-gold w-100" id="confirmPaymentBtn" style="font-size:16px;"><i class="fas fa-lock me-2"></i>Pay Now</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  const VALID_EMAIL = "charlotte@secrettilbury.com";
+  const VALID_PASSWORD = "magic123";
+  let cart = [];
+  let selectedPaymentMethod = "card";
+  let pendingCheckoutTotal = 0;
+  let userProfile = { fullName: "najwa firdaus", email: VALID_EMAIL, phone: "+60 17 357 5876", address: "5th Avenue, London, UK", birthDate: "2004-03-25", rewardsPoints: 1850 };
+  
+  const productsData = [
+    { id:1, name:"Pillow Talk Matte Lipstick", category:"Lips", price:145, imgUrl:"Pillow Talk Matte Lipstick.jpg", description:"iconic nude-pink matte" },
+    { id:2, name:"Hollywood Flawless Filter", category:"Complexion", price:185, imgUrl:"Hollywood Flawless Filter.jpg", description:"radiant glow booster" },
+    { id:3, name:"Flawless Foundation", category:"Complexion", price:220, imgUrl:"Airbrush Flawless Foundation.jpg", description:"longwear SPF 15" },
+    { id:4, name:"Palette Golden Goddess", category:"Eyes", price:295, imgUrl:"Luxury Palette Golden Goddess.jpg", description:"shimmer & matte shades" },
+    { id:5, name:"Beauty Light Wand", category:"Complexion", price:165, imgUrl:"Hollywood Beauty Light Wand.jpg", description:"champagne glow" },
+    { id:6, name:"Collagen Lip Bath Gloss", category:"Lips", price:125, imgUrl:"Collagen Lip Bath Gloss.jpg", description:"plumping gloss" },
+    { id:7, name:"Magic Cream Moisturizer", category:"Skincare", price:340, imgUrl:"Magic Cream Moisturizer.jpg", description:"cult-favourite cream" },
+    { id:8, name:"Cheek To Chic Blusher", category:"Complexion", price:155, imgUrl:"Cheek To Chic Blusher.jpg", description:"soft rosy blush" }
+  ];
+  const bestsellersData = [ 
+    { name: "Pillow Talk Matte Lipstick", sold: 8920, rating: 4.9, imgUrl: "Pillow Talk Matte Lipstick.jpg" },
+    { name: "Hollywood Flawless Filter", sold: 7450, rating: 4.8, imgUrl: "Hollywood Flawless Filter.jpg" },
+    { name: "Airbrush Flawless Foundation", sold: 6210, rating: 4.9, imgUrl: "Airbrush Flawless Foundation.jpg" },
+    { name: "Golden Goddess Palette", sold: 5380, rating: 4.8, imgUrl: "Luxury Palette Golden Goddess.jpg" },
+    { name: "Magic Cream Moisturizer", sold: 4970, rating: 4.9, imgUrl: "Magic Cream Moisturizer.jpg" }
+  ];
+
+  function loadCart() { const s = localStorage.getItem("charlotteCart"); if(s) cart = JSON.parse(s); else cart = []; updateCartBadge(); }
+  function saveCart() { localStorage.setItem("charlotteCart", JSON.stringify(cart)); updateCartBadge(); if(currentPage === "cart") loadPageContent("cart", sessionStorage.getItem("userName")||"Charlotte"); }
+  function updateCartBadge() { const b = document.getElementById("cartCountBadge"); if(b) b.innerText = cart.reduce((s,i)=>s+i.quantity,0); }
+  function addToCart(p) { const e = cart.find(i=>i.id===p.id); if(e) e.quantity++; else cart.push({...p, quantity:1}); saveCart(); showToast(`✨ ${p.name} added to bag`); }
+  function removeFromCart(id) { cart = cart.filter(i=>i.id!==id); saveCart(); showToast(`Item removed`); }
+  function updateQuantity(id, q) { const i = cart.find(i=>i.id===id); if(i && q>0) { i.quantity = q; saveCart(); } else if(i && q<=0) removeFromCart(id); }
+  function clearCart() { cart = []; saveCart(); showToast(`Beauty bag cleared`); }
+  function showToast(msg) { let c = document.getElementById("luxuryToast"); if(!c){ c=document.createElement("div"); c.id="luxuryToast"; c.className="toast-luxury"; document.body.appendChild(c); } const t=document.createElement("div"); t.className="toast align-items-center text-white bg-dark border-0 show mb-2 rounded-4"; t.innerHTML=`<div class="d-flex"><div class="toast-body fw-bold" style="font-size:15px;">${msg}</div><button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button></div>`; c.appendChild(t); const bs=new bootstrap.Toast(t,{delay:2000}); bs.show(); t.addEventListener('hidden.bs.toast',()=>t.remove()); }
+  function loadProfile() { const s = localStorage.getItem("charlotteProfile"); if(s) userProfile = JSON.parse(s); else saveProfile(); }
+  function saveProfile() { localStorage.setItem("charlotteProfile", JSON.stringify(userProfile)); }
+  function updateProfile(newData) { userProfile = {...userProfile, ...newData}; saveProfile(); sessionStorage.setItem("userName", userProfile.fullName); showToast("✨ Profile updated"); if(currentPage === "profile") loadPageContent("profile", userProfile.fullName); }
+  function isLoggedIn() { return sessionStorage.getItem("charlotteAuth") === "true"; }
+  function logout() { sessionStorage.removeItem("charlotteAuth"); sessionStorage.removeItem("userName"); renderAuthScreen(); }
+  function login(email, pass) { if(email === VALID_EMAIL && pass === VALID_PASSWORD) { sessionStorage.setItem("charlotteAuth","true"); const p = JSON.parse(localStorage.getItem("charlotteProfile")||"{}"); sessionStorage.setItem("userName", p.fullName || "Charlotte"); return true; } return false; }
+
+  let currentPage = "dashboard";
+  let revenueChart = null;
+  let categoryChart = null;
+
+  function openPaymentModal(totalAmount) {
+    pendingCheckoutTotal = totalAmount;
+    document.getElementById("paymentOrderSummary").innerHTML = `<div class="d-flex justify-content-between" style="font-size:16px;"><span>Subtotal</span><strong class="fs-6">RM ${totalAmount}</strong></div><div class="d-flex justify-content-between mt-2" style="font-size:16px;"><span>Shipping</span><span class="text-success">FREE</span></div><hr><div class="d-flex justify-content-between fw-bold fs-5" style="font-size:16px;"><span>Total</span><span class="gold-text">RM ${totalAmount}</span></div>`;
+    selectedPaymentMethod = "card";
+    document.querySelectorAll('.payment-method-card').forEach(el => el.classList.remove('active'));
+    document.querySelector('[data-method="card"]')?.classList.add('active');
+    document.getElementById('cardDetails').style.display = 'block';
+    document.getElementById('paypalDetails').style.display = 'none';
+    document.getElementById('qrDetails').style.display = 'none';
+    document.getElementById('bankDetails').style.display = 'none';
+    new bootstrap.Modal(document.getElementById('paymentModal')).show();
+  }
+
+  function setupPaymentModal() {
+    document.querySelectorAll('.payment-method-card').forEach(el => {
+      el.addEventListener('click', function() {
+        document.querySelectorAll('.payment-method-card').forEach(c => c.classList.remove('active'));
+        this.classList.add('active');
+        selectedPaymentMethod = this.dataset.method;
+        document.getElementById('cardDetails').style.display = selectedPaymentMethod === 'card' ? 'block' : 'none';
+        document.getElementById('paypalDetails').style.display = selectedPaymentMethod === 'paypal' ? 'block' : 'none';
+        document.getElementById('qrDetails').style.display = selectedPaymentMethod === 'touchngo' ? 'block' : 'none';
+        document.getElementById('bankDetails').style.display = selectedPaymentMethod === 'bank' ? 'block' : 'none';
+      });
+    });
+    document.getElementById('confirmPaymentBtn').addEventListener('click', () => {
+      if(selectedPaymentMethod === 'card') { const cardNum = document.getElementById('cardNumber').value; if(!cardNum || cardNum.length < 5) { showToast("Enter valid card number"); return; } }
+      showToast(`✨ Payment successful! Total: RM ${pendingCheckoutTotal}`);
+      setTimeout(() => { bootstrap.Modal.getInstance(document.getElementById('paymentModal')).hide(); clearCart(); if(currentPage === "cart") loadPageContent("cart"); else loadPageContent("dashboard"); }, 1300);
+    });
+  }
+
+  function renderApp() {
+    document.getElementById("mainNavbar").style.display = "flex";
+    document.getElementById("globalFooter").style.display = "block";
+    const loggedUser = sessionStorage.getItem("userName") || "Charlotte";
+    loadCart(); loadProfile(); setupPaymentModal();
+    document.querySelectorAll("[data-page]").forEach(link => link.addEventListener("click", (e) => { e.preventDefault(); currentPage = link.getAttribute("data-page"); loadPageContent(currentPage, loggedUser); setNavActive(currentPage); }));
+    loadPageContent(currentPage, loggedUser);
+    setNavActive(currentPage);
+  }
+  function setNavActive(p) { document.querySelectorAll("[data-page]").forEach(l => { if(l.getAttribute("data-page")===p) l.classList.add("active"); else l.classList.remove("active"); }); }
+
+  function loadPageContent(page, userName) {
+    const container = document.getElementById("pageContent");
+    if (page === "dashboard") {
+      const totalValue = cart.reduce((s,i)=>s+(i.price*i.quantity),0);
+      container.innerHTML = `
+        <div class="welcome-greeting d-flex flex-wrap justify-content-between align-items-center gap-2">
+          <div style="flex:1; min-width:150px;"><h4 class="mb-0" style="font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-weight:700; text-transform:uppercase; letter-spacing:0.5px; font-size:18px; display:flex; flex-wrap:wrap; gap:0 4px; align-items:center; justify-content:center;">✨ Hello, <span class="greeting-name" style="font-size:18px;">${userName}</span></h4><p class="text-muted mb-0" style="font-weight:400; text-align:center; font-size:16px;">Your glow report • ${new Date().toLocaleDateString('en-GB')}</p></div>
+          <div><span class="badge px-3 py-2" style="background:#C9A96E20; color:#B86B6B; font-size:15px; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-weight:700; text-transform:uppercase; letter-spacing:0.5px;"><i class="fas fa-gem me-1"></i> ${userProfile.rewardsPoints} pts</span></div>
+        </div>
+        <div class="row g-3 mb-5"><div class="col-6 col-md-3"><div class="dashboard-card-luxury"><i class="fas fa-crown mini-stat-icon gold-text"></i><h3 class="mt-2 mb-0" style="font-weight:700; font-size:17px;">8</h3><p class="text-muted" style="font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-weight:600; text-transform:uppercase; letter-spacing:0.5px; font-size:14px;">Hero Products</p></div></div><div class="col-6 col-md-3"><div class="dashboard-card-luxury"><i class="fas fa-chart-line mini-stat-icon gold-text"></i><h3 class="mt-2 mb-0" style="font-weight:700; font-size:17px;">4</h3><p class="text-muted" style="font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-weight:600; text-transform:uppercase; letter-spacing:0.5px; font-size:14px;">Collections</p></div></div><div class="col-6 col-md-3"><div class="dashboard-card-luxury"><i class="fas fa-shopping-bag mini-stat-icon gold-text"></i><h3 class="mt-2 mb-0" style="font-weight:700; font-size:17px;">${cart.reduce((s,i)=>s+i.quantity,0)}</h3><p class="text-muted" style="font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-weight:600; text-transform:uppercase; letter-spacing:0.5px; font-size:14px;">Bag Items</p></div></div><div class="col-6 col-md-3"><div class="dashboard-card-luxury"><i class="fas fa-coins mini-stat-icon gold-text"></i><h3 class="mt-2 mb-0" style="font-weight:700; font-size:17px;">RM ${totalValue}</h3><p class="text-muted" style="font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-weight:600; text-transform:uppercase; letter-spacing:0.5px; font-size:14px;">Bag Value</p></div></div></div>
+
+        <div class="row g-4 mb-5">
+          <div class="col-lg-6">
+            <div class="chart-container"><h6 class="mb-3 fw-bold" style="font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-weight:700; text-transform:uppercase; letter-spacing:0.5px; font-size:16px;"><i class="fas fa-chart-pie me-1 gold-text"></i> Sales Mix by Category</h6><canvas id="categoryPieChart" style="max-height: 280px; width:100%"></canvas></div>
+          </div>
+          <div class="col-lg-6">
+            <div class="chart-container"><h6 class="mb-3 fw-bold" style="font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-weight:700; text-transform:uppercase; letter-spacing:0.5px; font-size:16px;"><i class="fas fa-chart-line me-1 gold-text"></i> Revenue Trend (RMk)</h6><canvas id="revenueLineChart" style="max-height: 280px; width:100%"></canvas></div>
+          </div>
+        </div>
+
+        <!-- BESTSELLER SECTION - centered -->
+        <div class="card-luxury p-3 mt-3">
+          <h5 class="fw-bold mb-3 text-center" style="font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-weight:700; text-transform:uppercase; letter-spacing:1px; font-size:17px;"><i class="fas fa-crown gold-text me-2"></i>Iconic Bestsellers</h5>
+          <div class="bestseller-wrapper">
+            <div class="row g-3 justify-content-center">
+              ${bestsellersData.map((b, idx) => `
+                <div class="col-md-6 col-lg-4">
+                  <div class="bestseller-card">
+                    <span class="bestseller-rank" style="font-size:16px;">#${idx+1}</span>
+                    <div class="bestseller-thumb"><img src="${b.imgUrl}" alt="${b.name}"></div>
+                    <div>
+                      <div class="fw-bold" style="font-size:15px; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-weight:700; text-transform:uppercase; letter-spacing:0.5px;">${b.name}</div>
+                      <div class="text-muted small" style="font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-weight:400; font-size:14px;"><span class="fw-bold">${b.sold.toLocaleString()}</span> sold</div>
+                      <div class="small" style="font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-weight:400; font-size:14px;">⭐ ${b.rating}</div>
+                    </div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+      setTimeout(() => {
+        const pieCtx = document.getElementById('categoryPieChart')?.getContext('2d'); 
+        if(pieCtx){ 
+          if(categoryChart) categoryChart.destroy(); 
+          categoryChart = new Chart(pieCtx, { 
+            type:'doughnut', 
+            data:{ labels:['Complexion','Lips','Eyes','Skincare'], datasets:[{ data:[42,30,16,12], backgroundColor:['#C9A96E','#D4A5A5','#B86B6B','#E8D5C4'], borderWidth:0, hoverOffset:8 }] }, 
+            options:{ responsive: true, maintainAspectRatio: true, plugins:{ legend:{ position:'bottom', labels:{ font:{ size:12, weight:'600', family:'-apple-system, BlinkMacSystemFont, Segoe UI, Roboto' } } }, tooltip:{ bodyFont:{ size:12, weight:'400', family:'-apple-system, BlinkMacSystemFont, Segoe UI, Roboto' } } } } 
+          }); 
+        }
+        const lineCtx = document.getElementById('revenueLineChart')?.getContext('2d'); 
+        if(lineCtx){ 
+          if(revenueChart) revenueChart.destroy(); 
+          revenueChart = new Chart(lineCtx, { 
+            type:'line', 
+            data:{ labels:['Jan','Feb','Mar','Apr','May','Jun'], datasets:[{ label:'Revenue (RMk)', data:[68,84,102,128,156,189], borderColor:'#B86B6B', backgroundColor:'rgba(184,107,107,0.05)', borderWidth:3, tension:0.3, fill:true, pointBackgroundColor:'#C9A96E', pointBorderColor:'white', pointRadius:5, pointHoverRadius:7 }] }, 
+            options:{ responsive: true, maintainAspectRatio: true, plugins:{ legend:{ position:'top', labels:{ font:{ size:12, weight:'600', family:'-apple-system, BlinkMacSystemFont, Segoe UI, Roboto' } } }, tooltip:{ callbacks:{ label:(ctx)=>`${ctx.raw} RMk` }, bodyFont:{ weight:'400', family:'-apple-system, BlinkMacSystemFont, Segoe UI, Roboto' } } }, scales:{ y:{ beginAtZero: true, grid:{ color:'#F0E1D6' }, title:{ display:true, text:'Thousands (RM)', font:{ weight:'600', family:'-apple-system, BlinkMacSystemFont, Segoe UI, Roboto' } } }, x:{ title:{ display:true, text:'Month', font:{ weight:'600', family:'-apple-system, BlinkMacSystemFont, Segoe UI, Roboto' } } } } } 
+          }); 
+        }
+      }, 80);
+    }
+    else if (page === "products") {
+      container.innerHTML = `<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap"><h3 class="section-title mb-2" style="font-size:18px;">The Collection</h3><span class="badge px-3 py-2" style="background:#C9A96E; color:white; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-weight:700; text-transform:uppercase; letter-spacing:0.5px; font-size:15px;">8 icons</span></div><div class="row g-4">${productsData.map(p => `<div class="col-6 col-md-4 col-lg-3"><div class="card-luxury h-100 product-card-luxury"><div class="img-box"><img src="${p.imgUrl}" class="product-img-luxury" alt="${p.name}" loading="lazy"></div><div class="p-3"><h6 class="mb-1 fs-6 fw-bold" style="font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-weight:700; text-transform:uppercase; letter-spacing:0.5px; font-size:16px;">${p.name}</h6><p class="text-muted small mb-2" style="font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-weight:400; font-size:15px;">${p.description}</p><span class="badge-category-luxury" style="font-size:14px;">${p.category}</span><div class="d-flex justify-content-between align-items-center mt-3"><span class="price-gold" style="font-size:16px;">RM ${p.price}</span><button class="btn btn-outline-luxury btn-sm add-btn" data-id="${p.id}" data-name="${p.name}" data-price="${p.price}" data-img="${p.imgUrl}" style="font-size:15px;">Add</button></div></div></div></div>`).join('')}</div>`;
+      document.querySelectorAll('.add-btn').forEach(btn => btn.addEventListener('click', (e) => { const id=parseInt(btn.dataset.id), name=btn.dataset.name, price=parseInt(btn.dataset.price), img=btn.dataset.img; addToCart({id,name,price,image:img}); }));
+    }
+    else if (page === "cart") {
+      if(cart.length===0) container.innerHTML = `<div class="card-luxury p-5 text-center my-5"><i class="fas fa-shopping-bag fa-4x mb-3 gold-text"></i><h5 class="mb-3" style="font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-weight:700; text-transform:uppercase; letter-spacing:1px; font-size:17px;">Your Beauty Bag awaits</h5><a href="#" data-page="products" class="btn btn-primary-gold mt-2" style="font-size:16px;">Shop Now →</a></div>`;
+      else { const total = cart.reduce((s,i)=>s+(i.price*i.quantity),0); container.innerHTML = `<h3 class="section-title mb-3" style="font-size:18px;">Your Beauty Bag</h3><div class="card-luxury p-3"><div class="table-responsive"><table class="table align-middle"><thead><tr><th style="font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-weight:600; text-transform:uppercase; letter-spacing:0.5px; font-size:15px;">Product</th><th style="font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-weight:600; text-transform:uppercase; letter-spacing:0.5px; font-size:15px;">Price</th><th style="font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-weight:600; text-transform:uppercase; letter-spacing:0.5px; font-size:15px;">Qty</th><th style="font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-weight:600; text-transform:uppercase; letter-spacing:0.5px; font-size:15px;">Total</th><th></th></tr></thead><tbody>${cart.map(i => `<tr><td><div class="d-flex align-items-center gap-2"><img src="${i.image}" class="cart-img"> <span style="font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-weight:600; text-transform:uppercase; letter-spacing:0.3px; font-size:15px;">${i.name}</span></div></td><td style="font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-weight:400; font-size:15px;">RM ${i.price}</td><td><input type="number" min="1" value="${i.quantity}" class="form-control form-control-sm qty-update" data-id="${i.id}" style="font-size:15px; width:60px;"></td><td class="gold-text fw-bold" style="font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-weight:600; font-size:15px;">RM ${i.price*i.quantity}</td><td><button class="btn btn-sm btn-outline-danger remove-item" data-id="${i.id}" style="font-size:15px;"><i class="fas fa-trash-alt"></i></button></td></tr>`).join('')}</tbody><tfoot><tr><td colspan="2"><strong style="font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-weight:700; text-transform:uppercase; font-size:16px;">Total</strong></td><td colspan="2"><strong class="gold-text fs-5" style="font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-weight:700; font-size:17px;">RM ${total}</strong></td><td></td></tr></tfoot></table></div><div class="d-flex justify-content-between flex-wrap gap-3 mt-3"><button id="clearCartBtn" class="btn btn-outline-luxury" style="font-size:15px;">Clear Bag</button><button id="checkoutWithPaymentBtn" class="btn btn-primary-gold" style="font-size:16px;">Proceed to Payment</button></div></div>`; 
+      document.querySelectorAll('.qty-update').forEach(inp => inp.addEventListener('change', (e) => { updateQuantity(parseInt(inp.dataset.id), parseInt(inp.value)); })); document.querySelectorAll('.remove-item').forEach(btn => btn.addEventListener('click', (e) => { removeFromCart(parseInt(btn.dataset.id)); })); document.getElementById('clearCartBtn')?.addEventListener('click', () => clearCart()); document.getElementById('checkoutWithPaymentBtn')?.addEventListener('click', () => { const t = cart.reduce((s,i)=>s+(i.price*i.quantity),0); if(t>0) openPaymentModal(t); else showToast("Your bag is empty"); }); }
+    }
+    else if (page === "profile") {
+      container.innerHTML = `
+        <div class="row justify-content-center">
+          <div class="col-lg-7">
+            <div class="card-luxury p-4">
+              <div class="text-center mb-3">
+                <div class="profile-icon-luxury mx-auto"><i class="fas fa-user-astronaut"></i></div>
+                <h5 class="mt-3 mb-1" style="font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-weight:700; text-transform:uppercase; letter-spacing:1px; font-size:17px;">${userProfile.fullName}</h5>
+                <p class="text-muted small" style="font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-weight:400; font-size:15px;"><i class="far fa-envelope me-1"></i>${userProfile.email}</p>
+                <span class="badge px-3 py-1" style="background:#C9A96E20; color:#B86B6B; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-weight:600; text-transform:uppercase; letter-spacing:0.5px; font-size:14px;">Gold Member</span>
+              </div>
+              <form id="profileForm">
+                <div class="mb-3"><label class="form-label fw-bold" style="font-size:15px;">Full Name</label><input type="text" class="form-control" id="profName" value="${userProfile.fullName.replace(/"/g, '&quot;')}" style="font-size:15px;"></div>
+                <div class="mb-3"><label class="form-label fw-bold" style="font-size:15px;">Phone</label><input type="text" class="form-control" id="profPhone" value="${userProfile.phone}" style="font-size:15px;"></div>
+                <div class="mb-3"><label class="form-label fw-bold" style="font-size:15px;">Address</label><textarea class="form-control" id="profAddress" rows="2" style="font-size:15px;">${userProfile.address}</textarea></div>
+                <div class="mb-4"><label class="form-label fw-bold" style="font-size:15px;">Birth Date</label><input type="date" class="form-control" id="profBirth" value="${userProfile.birthDate}" style="font-size:15px;"></div>
+                <button type="submit" class="btn btn-primary-gold w-100" style="font-size:16px;">Update Profile</button>
+              </form>
+              <hr class="my-4">
+              <div class="row text-center">
+                <div class="col" style="font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-weight:400; font-size:15px;"><i class="fas fa-heart gold-text me-1"></i> ${userProfile.rewardsPoints} pts</div>
+                <div class="col" style="font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-weight:400; font-size:15px;"><i class="fas fa-gift gold-text me-1"></i> Birthday ready</div>
+              </div>
+              <hr class="my-3">
+              <button id="logoutBtnProfile" class="btn btn-outline-danger w-100" style="font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-weight:600; text-transform:uppercase; letter-spacing:0.5px; font-size:15px;"><i class="fas fa-sign-out-alt me-2"></i>Exit / Sign Out</button>
+            </div>
+          </div>
+        </div>
+      `;
+      document.getElementById("profileForm").addEventListener("submit", (e) => { e.preventDefault(); const newName = document.getElementById("profName").value.trim(); if(newName) updateProfile({ fullName: newName, phone: document.getElementById("profPhone").value, address: document.getElementById("profAddress").value, birthDate: document.getElementById("profBirth").value }); else showToast("Name cannot be empty"); });
+      document.getElementById("logoutBtnProfile").addEventListener("click", (e) => { e.preventDefault(); logout(); });
+    }
+  }
+
+  function renderAuthScreen() {
+    document.getElementById("mainNavbar").style.display = "none";
+    document.getElementById("globalFooter").style.display = "none";
+    const container = document.getElementById("pageContent");
+    container.innerHTML = `<div class="d-flex justify-content-center align-items-center" style="min-height: 85vh;"><div class="auth-container-luxury"><div class="text-center mb-4"><i class="fas fa-star-of-life" style="font-size: 18px; color: #C9A96E;"></i><h2 class="mt-3" style="font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-weight:700; text-transform:uppercase; letter-spacing:2px; font-size:18px;">Charlotte's Secret</h2><p class="text-muted" style="font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-weight:400; font-size:16px;">Unlock your radiance ✨</p></div><ul class="nav nav-tabs nav-justified mb-4 border-0" id="authTab"><li class="nav-item"><button class="nav-link active fw-bold" id="login-tab" data-bs-toggle="tab" data-bs-target="#loginPane" style="font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-weight:600; text-transform:uppercase; letter-spacing:0.5px; font-size:15px;">Login</button></li><li class="nav-item"><button class="nav-link fw-bold" id="register-tab" data-bs-toggle="tab" data-bs-target="#registerPane" style="font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-weight:600; text-transform:uppercase; letter-spacing:0.5px; font-size:15px;">Register</button></li></ul><div class="tab-content"><div class="tab-pane fade show active" id="loginPane"><form id="loginForm"><div class="mb-3"><label class="form-label" style="font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-weight:600; text-transform:uppercase; letter-spacing:0.5px; font-size:15px;">Email</label><input type="email" class="form-control" id="loginEmail" placeholder="charlotte@secrettilbury.com" style="font-size:15px;"></div><div class="mb-3"><label class="form-label" style="font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-weight:600; text-transform:uppercase; letter-spacing:0.5px; font-size:15px;">Password</label><input type="password" class="form-control" id="loginPassword" style="font-size:15px;"></div><div id="loginError" class="alert alert-danger d-none">Invalid credentials</div><button type="submit" class="btn btn-primary-gold w-100" style="font-size:16px;">Sign In →</button><div class="mt-4 text-center small text-muted" style="font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-weight:400; font-size:15px;">demo: charlotte@secrettilbury.com / magic123</div></form></div><div class="tab-pane fade" id="registerPane"><form id="registerForm"><div class="mb-2"><label style="font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-weight:600; text-transform:uppercase; letter-spacing:0.5px; font-size:15px;">Full Name</label><input type="text" class="form-control" id="regName" style="font-size:15px;"></div><div class="mb-2"><label style="font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-weight:600; text-transform:uppercase; letter-spacing:0.5px; font-size:15px;">Email</label><input type="email" class="form-control" id="regEmail" style="font-size:15px;"></div><div class="mb-2"><label style="font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-weight:600; text-transform:uppercase; letter-spacing:0.5px; font-size:15px;">Password</label><input type="password" class="form-control" id="regPass" style="font-size:15px;"></div><div class="mb-3"><label style="font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-weight:600; text-transform:uppercase; letter-spacing:0.5px; font-size:15px;">Confirm</label><input type="password" class="form-control" id="regConfirm" style="font-size:15px;"></div><div id="regError" class="alert alert-danger d-none"></div><div id="regSuccess" class="alert alert-success d-none"></div><button type="submit" class="btn btn-primary-gold w-100" style="font-size:16px;">Create Account</button></form></div></div></div></div>`;
+    document.getElementById("loginForm").addEventListener("submit",(e)=>{e.preventDefault(); if(login(document.getElementById("loginEmail").value.trim(), document.getElementById("loginPassword").value)) renderApp(); else document.getElementById("loginError").classList.remove("d-none");});
+    document.getElementById("registerForm").addEventListener("submit",(e)=>{e.preventDefault(); const n=document.getElementById("regName").value.trim(), em=document.getElementById("regEmail").value.trim(), p=document.getElementById("regPass").value, c=document.getElementById("regConfirm").value, err=document.getElementById("regError"), suc=document.getElementById("regSuccess"); err.classList.add("d-none"); suc.classList.add("d-none"); if(!n||!em||!p){err.innerText="All fields required"; err.classList.remove("d-none"); return;} if(p!==c){err.innerText="Passwords mismatch"; err.classList.remove("d-none"); return;} const newProf={fullName:n, email:em, phone:"", address:"", birthDate:"", rewardsPoints:100}; localStorage.setItem("charlotteProfile",JSON.stringify(newProf)); suc.innerText=`Welcome ${n}! Please login.`; suc.classList.remove("d-none"); document.getElementById("registerForm").reset(); document.getElementById("login-tab").click();});
+    new bootstrap.Tab(document.querySelector('#authTab button')).show();
+  }
+
+  if (isLoggedIn()) renderApp(); else renderAuthScreen();
+</script>
+</body>
+</html>
